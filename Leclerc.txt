@@ -1,0 +1,311 @@
+Inventaire
+Infomil 26.01
+	1-Inventaire (0)
+		Nouvelle article (code barre)
+		Nb
+		Men Retour fleche gauche Valider fleche droite
+	2-Relevé de prix (0)
+		Numero du magasin
+	3-Prelistage (71)
+		1-Continuer
+		2-Transmettre
+		3-Supprimer
+	4-Fichier ean
+		1-Telecharger
+	5-Parametre
+		1 coche gondole obligatoire
+		2 coche Quantité = 1
+		3 coche saisir decimal
+		4 slider tous
+		5 Langue Fr
+	
+	Men Utilise les chiffres pour choisir
+Grap
+	Scan Badge
+	196.133.87.54 - 7b2904...d64cdb
+	Men Esc infos
+		Bonjour XXX
+		Men Esc Valider
+			Chargement des données de l'ecran de pilotage…
+				Aucune gondole affectée Veuillez vous adressez a un responsable
+				Men Continuer
+					Verif Stock
+						Verif stock gondole
+						Verif Stock Res
+						Analyse rupture
+					Reassort
+						Gondole
+						Rayon
+						Releve manuel
+					Mise en rayon
+						Support entier
+						Palette Centrale, direct
+						Retour Reserve
+						Gestion support
+					Gondole promo
+						Mise en rayon
+						Consultation
+						Retrait gondole promo
+					Casse et retro
+						Saisie casse
+						saisie Retro
+					Articles
+						Fiche article
+						Delottage et rattachement
+						Implantation article
+						Retrait gondole
+						Historique article
+						Gestion EANs cartons
+					Reserve
+						Rangement palette
+						Localisation Palette
+						Prepa support stockage
+						Stock adresse
+						Comptage reserve
+						Contrôle Dlc
+
+					Si scan
+						Perle Lait Marron, 4x125g
+						Yoplait France 		2€28
+						Stock abaco 11 UVC      STD
+						Article hors 		Adresse reserve 
+						gap			0
+						Non adressé	11
+						Ventes prevues UVC
+						Aujourd'hui		Demain
+							1		   1
+						Men Histo.  Esc  Suiv
+						
+
+						
+					Men A faire Esc Valider
+
+Electag
+	Scan Badge
+		Surface de vente
+		Hypermarché
+			EEG en echec (2400)
+				Liste EEG en échec (2435)
+				Ajouter un filtre
+				Voir uniquement les échec prix (2435)
+				> ALCOOLS (144)
+				> AUTO (42)
+				> BIERES/PANACHES/CIDRES/POIRES (96)
+				> BLANC (4)
+				> BOUCHERIE LS-PRODUITS ELABORES (6)
+				Retour ici mene sur le navigateur, redemarrage forcé
+			Association
+			Fiche EEG
+			Message rupture
+		Para
+		Express
+Abaco Mobile
+		Deconnexion
+		Tableau de bord (arrive dessus)
+			Message
+			Parametre
+			Menu
+		Fiche article
+			Scan EAN
+				Perle Lait	Prix (afficher dans les sous menus)
+				Marque
+				Stock
+					### Stock
+					| Paramètre | Valeur |
+					| --- | --- |
+					| UVC | 11 |
+					| Jours | 12 |
+					| Dern. réception | mercredi 12 |
+					| P 14/09 | 54 (+4) |
+					| P 21/09 | 18 |
+				Commande
+					### Commande
+					| Paramètre | Valeur |
+					| --- | --- |
+					| cartons | 0 |
+					| UVC | 0 |
+					| Prochaine commande | 31/08 |
+					| Ultra frais Chalons | lun. 09:00 |
+					| Livraison | 02/09 |
+					| Dernière vente | Aujourd'hui |
+					| Ventes hebdo | 5 |
+				Gondole
+					### Gondole
+					| Paramètre | Valeur |
+					| --- | --- |
+					| NATURES ET BRASSES | Position 69 |
+					| Dernière implantation | 09/06 |
+				Ventes
+					### Ventes
+					7 derniers jours
+					| Paramètre | Valeur |
+					| --- | --- |
+					| Total août2026 | 21 UVC |
+					| s |  |
+					| d |  |
+					| l |  |
+					| m | 1 |
+					| m |  |
+					| j | 1 |
+					| v | 1 |
+					| Total | 3 |
+				Rattachements
+					Rattachement
+					Article rattaché
+				Prix de vente
+					Ce prix provient d'une simulation de prix
+					PVC Actuel 2,28€ Marge (M3n ttc) 22,20%
+									2,28 €
+				Prix concurrents
+					Pour afficher les prix de la concurrence, vous devez selectionner des concurrents dans abaco
+				Etiquette
+					Association Etiquette Electag
+				Men peu voyager entre les categories avec la fleche du bas depuis n'importe laquelle
+		AntiGaspi
+			Remise
+				Modifier la quantité puis scanner l'article
+				Etiquette
+				Quant 1 modif
+				Affiche le produit en dessous quand imprimé
+			Retrait DLC
+				Vu du (jour actu)
+				Liste article a controler ou retirer
+				Men Jour Suivant Jour precedent
+			Etiquettes
+				historique impression etiquette
+			Parametres
+				Selection imprimante
+				Mode d'impression (direct)
+		Impression etiquette
+			Etiquettes rayon
+				Aucunes etiquettes rayon en attente d'impression
+			Affichettes F&L
+				Aucunes affichette fruit et légumes en attente d'impression
+		Reception
+			Reception palette
+			Scan Colis
+		Gestion des stocks
+			Casse
+				Je suis en surface de vente
+				Je suis en reserve
+			Retrocession
+				Je suis en surface de vente
+				Je suis en reserve
+			Delotage
+				Scan Lot
+			Rattachement
+				Scan Lot
+			Retour
+				Scan EAN article
+		Contrôle des rayons
+			Reassort rayon
+				Scan EAN
+			Relevé de rupture
+				Scan EAN
+			Contrôle des prix
+				Scan EAN
+		Inventaire
+			Aucun relevé en cours
+		Link electag
+		Link Grap
+		Saisie EAN
+			Saisie EAN
+		Saisie PLU
+			Saisie code PLU balance
+Contrôle prix et prospectus
+
+
+
+Menu initial doit taper tactil ou entrer
+
+DEMARRAGE
+Mc33 Mobile Computer
+
+Bureau
+Date 28-08-2026 23:59:30
+TimeZone Paris
+Ip 
+SSID    _
+Os 	8.1.0
+Modele Mc33
+Sn
+Version app    tags.releases/legacy/00004-5294
+
+
+Initialisation navigateur
+### WIFI
+
+| Paramètre | Valeur |
+| --- | --- |
+| Ip | 196.133.87.54 |
+
+### Chargement
+
+| Paramètre | Valeur |
+| --- | --- |
+| Matériel | OK |
+| Etat Reseau | Local |
+| Application | OK |
+| Déclaration | - |
+| Redirection | 3s |
+
+### Systeme
+
+| Paramètre | Valeur |
+| --- | --- |
+| Adresse Mac | 02:00:00:00:00:00 |
+| SSID | LORDIMAX-DSRI |
+| Etat Wifi | 3<br>
+
+<br>(WIFI_STATE_ENABLED) |
+| Reception wifi | 96 |
+| Est connecte | true |
+| Batterie (%) | 85 |
+| Est alimente | false |
+| OS | 8.1.0 (O) |
+| UUID | 7b2904e5f4d64cdb |
+| Navigateur | tags-releases/legacy/00002-0d04c0f - 14/04/25 11:45 |
+| SDK | 27 |
+| xWalkVersion | 23.53.589.4 |
+| Emdk | 8.2.4.2804 |
+
+### Systeme
+
+| Paramètre | Valeur |
+| --- | --- |
+| Adresse Mac | 02:00:00:00:00:00 |
+| SSID | LORDIMAX-DSRI |
+| Etat Wifi | 3<br>
+
+<br>(WIFI_STATE_ENABLED<br>
+
+<br>) |
+| Reception wifi | 96 |
+| Est connecte | true |
+| Batterie (%) | 85 |
+| Est alimente | false |
+| OS | 8.1.0 (O) |
+| UUID | 7b2904e5f4d64cdb |
+| Navigateur | tags-releases/legacy/00002-0d04c0f - 14/04/25 11:45 |
+| SDK | 27 |
+| xWalkVersion | 23.53.589.4 |
+| Emdk | 8.2.4.2804 |
+| MX | 10.2.0.25 |
+
+### Fichier
+
+| Chemin d'accès |
+| --- |
+| file:///sdcard/Infomil/Creations/FloraPDA/Portail/pg<br>
+
+<br>eWTMW014_Portail.html |
+
+Nom de la categorie en haut a gauche 
+A droite Nom de l'id XXX batterie et connexion
+
+
+
+
+
+
+QR pour les magasins ?

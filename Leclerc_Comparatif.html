@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparatif UX : Legacy PDA vs Smart App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=VT323&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; }
+        .font-legacy { font-family: 'VT323', monospace; }
+        
+        /* Custom Scrollbar for modern UI */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        
+        .device-shadow { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7); }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8 flex flex-col items-center">
+
+    <!-- Header Control Panel -->
+    <header class="w-full max-w-6xl bg-slate-800 border border-slate-700 rounded-xl p-4 mb-8 flex flex-wrap justify-between items-center gap-4">
+        <div>
+            <h1 class="text-xl font-bold text-white flex items-center gap-2">
+                <span class="bg-blue-600 text-xs px-2 py-1 rounded uppercase tracking-wider"> Benchmark UX</span>
+                Refonte Système PDA Hypermarché
+            </h1>
+            <p class="text-slate-400 text-sm mt-1">Gauche : Architecture fragmentée actuelle (MC33) | Droite : Unification contextuelle</p>
+        </div>
+        <div class="flex gap-3">
+            <button onclick="simulateGlobalScan()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-4 py-2 rounded-lg shadow flex items-center gap-2 transition cursor-pointer">
+                <i class="fa-solid fa-barcode"></i> Simuler Scan "Perle de Lait"
+            </button>
+            <button onclick="resetAll()" class="bg-slate-700 hover:bg-slate-600 text-slate-200 px-4 py-2 rounded-lg transition cursor-pointer text-sm">
+                Réinitialiser
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Comparison Grid -->
+    <main class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-10 items-start justify-items-center">
+
+        <!-- ========================================== -->
+        <!-- GAUCHE : LEGACY PDA (Zebra MC33 / Infomil) -->
+        <!-- ========================================== -->
+        <div class="flex flex-col items-center w-full max-w-[380px]">
+            <div class="mb-3 text-center">
+                <span class="text-xs font-mono uppercase bg-amber-900/50 text-amber-300 border border-amber-700/50 px-3 py-1 rounded-full">
+                    Actuel : Zebra MC33 (Android 8.1 - xWalk)
+                </span>
+            </div>
+
+            <!-- Boîtier MC33 -->
+            <div class="w-full bg-neutral-800 border-4 border-neutral-700 rounded-[30px] p-4 device-shadow flex flex-col">
+                
+                <!-- Barre supérieure physique -->
+                <div class="text-center text-neutral-500 text-xs font-bold tracking-widest mb-2">MC33 MOBILE COMPUTER</div>
+
+                <!-- Écran Legacy -->
+                <div id="legacy-screen" class="bg-[#d4d0c8] text-black h-[460px] w-full border-2 border-neutral-950 font-legacy text-lg flex flex-col justify-between overflow-hidden select-none relative">
+                    
+                    <!-- Top Status Bar -->
+                    <div class="bg-[#000080] text-white px-2 py-0.5 flex justify-between items-center text-base">
+                        <span id="leg-title">Portail_WTMW014</span>
+                        <span>XXX | W:96% | B:85%</span>
+                    </div>
+
+                    <!-- Contenu Dynamique Legacy -->
+                    <div id="leg-content" class="p-2 flex-1 overflow-y-auto leading-tight">
+                        <!-- Injecté via JS -->
+                    </div>
+
+                    <!-- Bottom Menu Bar -->
+                    <div id="leg-footer" class="bg-neutral-300 border-t border-neutral-500 px-2 py-1 text-base flex justify-between font-bold text-blue-900">
+                        <span>Men: Menu</span>
+                        <span>Esc: Retour</span>
+                        <span>Ent: Valider</span>
+                    </div>
+                </div>
+
+                <!-- Clavier Physique MC33 Simulé -->
+                <div class="mt-4 bg-neutral-900 p-3 rounded-b-2xl border border-neutral-800">
+                    <div class="grid grid-cols-3 gap-2 mb-3">
+                        <button onclick="legKey('MEN')" class="bg-neutral-700 active:bg-neutral-600 text-white py-1.5 rounded text-xs font-bold border-b-2 border-neutral-950">MEN</button>
+                        <button onclick="legKey('UP')" class="bg-neutral-600 active:bg-neutral-500 text-white py-1.5 rounded text-xs font-bold border-b-2 border-neutral-950"><i class="fa-solid fa-caret-up"></i></button>
+                        <button onclick="legKey('ESC')" class="bg-red-900/80 active:bg-red-800 text-white py-1.5 rounded text-xs font-bold border-b-2 border-neutral-950">ESC</button>
+                        <button onclick="legKey('LEFT')" class="bg-neutral-600 active:bg-neutral-500 text-white py-1.5 rounded text-xs font-bold border-b-2 border-neutral-950"><i class="fa-solid fa-caret-left"></i></button>
+                        <button onclick="legKey('ENT')" class="bg-yellow-600 active:bg-yellow-500 text-black py-1.5 rounded text-xs font-bold border-b-2 border-neutral-950">ENT</button>
+                        <button onclick="legKey('RIGHT')" class="bg-neutral-600 active:bg-neutral-500 text-white py-1.5 rounded text-xs font-bold border-b-2 border-neutral-950"><i class="fa-solid fa-caret-right"></i></button>
+                        <div></div>
+                        <button onclick="legKey('DOWN')" class="bg-neutral-600 active:bg-neutral-500 text-white py-1.5 rounded text-xs font-bold border-b-2 border-neutral-950"><i class="fa-solid fa-caret-down"></i></button>
+                        <div></div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button onclick="legKey('1')" class="bg-neutral-800 hover:bg-neutral-700 text-white py-1 rounded text-sm font-mono border border-neutral-700">1</button>
+                        <button onclick="legKey('2')" class="bg-neutral-800 hover:bg-neutral-700 text-white py-1 rounded text-sm font-mono border border-neutral-700">2</button>
+                        <button onclick="legKey('3')" class="bg-neutral-800 hover:bg-neutral-700 text-white py-1 rounded text-sm font-mono border border-neutral-700">3</button>
+                        <button onclick="legKey('4')" class="bg-neutral-800 hover:bg-neutral-700 text-white py-1 rounded text-sm font-mono border border-neutral-700">4</button>
+                        <button onclick="legKey('5')" class="bg-neutral-800 hover:bg-neutral-700 text-white py-1 rounded text-sm font-mono border border-neutral-700">5</button>
+                        <button onclick="legKey('6')" class="bg-neutral-800 hover:bg-neutral-700 text-white py-1 rounded text-sm font-mono border border-neutral-700">6</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ========================================== -->
+        <!-- DROITE : SMART APP (Unifiée & Contextuelle)-->
+        <!-- ========================================== -->
+        <div class="flex flex-col items-center w-full max-w-[380px]">
+            <div class="mb-3 text-center">
+                <span class="text-xs font-sans font-semibold uppercase bg-emerald-900/50 text-emerald-300 border border-emerald-700/50 px-3 py-1 rounded-full">
+                    Cible : App Unifiée "OneLeclerc"
+                </span>
+            </div>
+
+            <!-- Smartphone Frame -->
+            <div class="w-full bg-slate-900 border-[6px] border-slate-700 rounded-[44px] p-2 device-shadow flex flex-col h-[710px] relative overflow-hidden">
+                
+                <!-- Écran Moderne -->
+                <div class="bg-slate-50 text-slate-900 flex-1 rounded-[36px] flex flex-col justify-between overflow-hidden relative">
+                    
+                    <!-- Status Bar Moderne -->
+                    <div class="bg-white px-5 pt-3 pb-2 flex justify-between items-center border-b border-slate-100">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse"></span>
+                            <span class="font-bold text-xs text-slate-700">Frais / Laitier</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs text-slate-500 font-medium">
+                            <span><i class="fa-solid fa-wifi text-emerald-600"></i> 96%</span>
+                            <span><i class="fa-solid fa-battery-three-quarters text-slate-700"></i> 85%</span>
+                        </div>
+                    </div>
+
+                    <!-- Barre de Recherche / Scan Permanente -->
+                    <div class="px-4 py-2.5 bg-white shadow-sm z-10">
+                        <div class="relative flex items-center">
+                            <i class="fa-solid fa-barcode absolute left-3.5 text-slate-400"></i>
+                            <input type="text" id="modern-search" placeholder="Scanner EAN, PLU, EEG ou Palette..." 
+                                class="w-full pl-10 pr-10 py-2 bg-slate-100 border border-transparent focus:border-blue-500 focus:bg-white rounded-xl text-xs font-medium outline-none transition"
+                                onkeydown="if(event.key==='Enter') simulateGlobalScan()">
+                            <button onclick="simulateGlobalScan()" class="absolute right-2 bg-blue-600 text-white p-1.5 rounded-lg text-xs hover:bg-blue-700 transition">
+                                <i class="fa-solid fa-camera"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Contenu Dynamique Moderne -->
+                    <div id="mod-content" class="flex-1 overflow-y-auto p-4 space-y-4">
+                        <!-- Injecté via JS -->
+                    </div>
+
+                    <!-- Bottom Navigation Moderne -->
+                    <div class="bg-white border-t border-slate-200 px-6 py-2 flex justify-between items-center text-[11px] font-medium text-slate-400">
+                        <button onclick="renderModern('home')" id="nav-home" class="flex flex-col items-center gap-1 text-blue-600">
+                            <i class="fa-solid fa-house text-base"></i>
+                            <span>Pilotage</span>
+                        </button>
+                        <button onclick="simulateGlobalScan()" id="nav-product" class="flex flex-col items-center gap-1 hover:text-slate-600">
+                            <i class="fa-solid fa-box-open text-base"></i>
+                            <span>Fiche 360°</span>
+                        </button>
+                        <button onclick="renderModern('eeg')" id="nav-eeg" class="flex flex-col items-center gap-1 hover:text-slate-600 relative">
+                            <i class="fa-solid fa-tag text-base"></i>
+                            <span>EEG / Prix</span>
+                            <span class="absolute -top-1 right-1 bg-red-500 text-white text-[9px] w-4 h-4 flex items-center justify-center rounded-full">3</span>
+                        </button>
+                        <button onclick="renderModern('antigaspi')" id="nav-antigaspi" class="flex flex-col items-center gap-1 hover:text-slate-600">
+                            <i class="fa-solid fa-leaf text-base"></i>
+                            <span>DLC / Casse</span>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        /* ==========================================================================
+           LOGIQUE LEGACY PDA (Fidèle au fichier Leclerc.txt)
+           ========================================================================== */
+        let legState = 'PORTAIL';
+        let abacoTab = 0;
+        const abacoTabs = ['STOCK', 'COMMANDE', 'GONDOLE', 'VENTES', 'PRIX'];
+
+        function renderLegacy(state) {
+            legState = state;
+            const title = document.getElementById('leg-title');
+            const content = document.getElementById('leg-content');
+            const footer = document.getElementById('leg-footer');
+
+            if (state === 'PORTAIL') {
+                title.innerText = 'FloraPDA - Portail';
+                content.innerHTML = `
+                    <div class="mb-2 border-b border-black pb-1">OS: 8.1.0 | IP: 196.133.87.54<br>UUID: 7b2904e5f4d64cdb</div>
+                    <p class="font-bold underline mb-1">Choisissez une application :</p>
+                    <div class="space-y-0.5">
+                        <div class="cursor-pointer hover:bg-blue-900 hover:text-white px-1" onclick="renderLegacy('INFOMIL')">1 - Inventaire (Infomil 26.01)</div>
+                        <div class="cursor-pointer hover:bg-blue-900 hover:text-white px-1" onclick="renderLegacy('GRAP_INIT')">2 - GRAP (Stock / Réassort)</div>
+                        <div class="cursor-pointer hover:bg-blue-900 hover:text-white px-1" onclick="renderLegacy('ELECTAG')">3 - Electag (EEG)</div>
+                        <div class="cursor-pointer hover:bg-blue-900 hover:text-white px-1" onclick="renderLegacy('ABACO')">4 - Abaco Mobile</div>
+                        <div class="cursor-pointer hover:bg-blue-900 hover:text-white px-1" onclick="renderLegacy('SYS')">5 - Infos Système (xWalk)</div>
+                    </div>
+                    <div class="mt-4 text-sm text-neutral-600">Utilisez les chiffres 1-5 pour naviguer.</div>
+                `;
+                footer.innerHTML = `<span>1-5: Choix</span><span></span><span>Ent: Valider</span>`;
+            }
+
+            else if (state === 'INFOMIL') {
+                title.innerText = 'Infomil 26.01';
+                content.innerHTML = `
+                    <div class="font-bold mb-1">MENU INVENTAIRE</div>
+                    <div>1 - Inventaire (0)</div>
+                    <div>2 - Relevé de prix (0)</div>
+                    <div>3 - Prelistage (71)</div>
+                    <div>4 - Fichier EAN (Télécharger)</div>
+                    <div>5 - Paramètres</div>
+                    <div class="mt-3 p-1 bg-white border border-black text-sm">
+                        [x] Gondole obligatoire<br>
+                        [x] Quantité = 1<br>
+                        [ ] Saisir décimal<br>
+                        Langue : FR
+                    </div>
+                `;
+                footer.innerHTML = `<span>Men: Retour</span><span><- ->: Nav</span><span>Esc: Portail</span>`;
+            }
+
+            else if (state === 'GRAP_INIT') {
+                title.innerText = 'GRAP - Auth';
+                content.innerHTML = `
+                    <div class="text-center mt-6">
+                        <p class="font-bold">BONJOUR XXX</p>
+                        <p class="text-sm my-2">Chargement des données de l'écran de pilotage...</p>
+                        <div class="bg-red-200 border-2 border-red-800 text-red-900 p-2 mt-4 font-bold">
+                            ! ALERTE !<br>
+                            Aucune gondole affectée.<br>
+                            Veuillez vous adresser à un responsable.
+                        </div>
+                        <button onclick="renderLegacy('GRAP_MENU')" class="mt-4 bg-neutral-400 border border-black px-3 py-1 font-bold">Appuyer sur ENT pour Continuer</button>
+                    </div>
+                `;
+                footer.innerHTML = `<span>Men: Infos</span><span>Esc: Quitter</span><span>Ent: Continuer</span>`;
+            }
+
+            else if (state === 'GRAP_MENU') {
+                title.innerText = 'GRAP - Menu';
+                content.innerHTML = `
+                    <div class="grid grid-cols-1 gap-0.5">
+                        <div>1. Verif Stock (Gondole/Res/Rupt)</div>
+                        <div>2. Reassort (Gondole/Rayon)</div>
+                        <div>3. Mise en rayon (Palette/Support)</div>
+                        <div>4. Gondole promo</div>
+                        <div>5. Casse et Rétro</div>
+                        <div>6. Articles (Fiche/Délotage)</div>
+                        <div>7. Réserve (Adressage/DLC)</div>
+                    </div>
+                    <div class="mt-3 border-t border-black pt-1 text-center bg-yellow-100">
+                        En attente de scan EAN...<br>
+                        <button onclick="renderLegacy('GRAP_SCAN')" class="underline text-blue-900">[Simuler Scan Perle de Lait]</button>
+                    </div>
+                `;
+            }
+
+            else if (state === 'GRAP_SCAN') {
+                title.innerText = 'GRAP - Fiche Scan';
+                content.innerHTML = `
+                    <div class="bg-white border border-black p-1 mb-1">
+                        <div class="font-bold">Perle Lait Marron, 4x125g</div>
+                        <div class="flex justify-between"><span>Yoplait France</span><span class="font-bold">2€28</span></div>
+                    </div>
+                    <div class="flex justify-between border-b border-black py-0.5">
+                        <span>Stock Abaco: <b>11 UVC</b></span><span>STD</span>
+                    </div>
+                    <div class="py-1">
+                        <div>Article hors gap</div>
+                        <div class="flex justify-between"><span>Adresse réserve:</span><span>0</span></div>
+                        <div class="flex justify-between font-bold text-red-800"><span>Non adressé:</span><span>11</span></div>
+                    </div>
+                    <div class="border-t border-black pt-1 mt-1">
+                        <div class="underline">Ventes prévues UVC :</div>
+                        <div class="flex justify-around mt-1 bg-neutral-200 border border-neutral-400">
+                            <div>Aujourd'hui: <b>1</b></div>
+                            <div>Demain: <b>1</b></div>
+                        </div>
+                    </div>
+                `;
+                footer.innerHTML = `<span>Men: Histo</span><span>Esc: Retour</span><span>Suiv -></span>`;
+            }
+
+            else if (state === 'ELECTAG') {
+                title.innerText = 'Electag - Hypermarché';
+                content.innerHTML = `
+                    <div class="bg-red-800 text-white px-1 font-bold">EEG en échec (2400)</div>
+                    <div class="text-sm mb-1">Voir uniquement échec prix (2435)</div>
+                    <div class="bg-white border border-black p-1 h-44 overflow-y-auto space-y-1 text-base">
+                        <div>> ALCOOLS (144)</div>
+                        <div>> AUTO (42)</div>
+                        <div>> BIERES/CIDRES (96)</div>
+                        <div>> BLANC (4)</div>
+                        <div>> BOUCHERIE LS (6)</div>
+                    </div>
+                    <div class="mt-2 text-xs text-red-900 font-bold">
+                        Attention: Appuyer sur ESC ici plante le navigateur (redémarrage forcé).
+                    </div>
+                    <button onclick="renderLegacy('CRASH')" class="mt-1 bg-red-600 text-white px-2 py-0.5 text-sm w-full">Tester le bouton Retour (ESC)</button>
+                `;
+                footer.innerHTML = `<span>1: Associer</span><span>2: Fiche EEG</span><span>Esc: Retour</span>`;
+            }
+
+            else if (state === 'CRASH') {
+                title.innerText = 'xWalkRuntime Error';
+                content.innerHTML = `
+                    <div class="bg-black text-green-400 h-full p-2 font-mono text-xs">
+                        FATAL EXCEPTION: xWalk_23.53.589.4<br>
+                        file:///sdcard/Infomil/Creations/FloraPDA/Portail/pgeWTMW014_Portail.html<br><br>
+                        Navigation history corrupted.<br>
+                        Redémarrage forcé du terminal en cours...<br><br>
+                        <span class="animate-pulse">_</span>
+                    </div>
+                `;
+                setTimeout(() => renderLegacy('PORTAIL'), 2800);
+            }
+
+            else if (state === 'ABACO') {
+                title.innerText = 'Abaco Mobile';
+                content.innerHTML = `
+                    <div class="font-bold border-b border-black mb-1">TABLEAU DE BORD</div>
+                    <div>1 - Fiche Article (Scan EAN)</div>
+                    <div>2 - AntiGaspi (Remise / Retrait DLC)</div>
+                    <div>3 - Impression étiquette</div>
+                    <div>4 - Réception (Palette / Colis)</div>
+                    <div>5 - Gestion des stocks (Casse/Rétro)</div>
+                    <div>6 - Contrôle des rayons</div>
+                    <div class="mt-4 bg-blue-100 border border-blue-900 p-1 text-center">
+                        <button onclick="renderLegacy('ABACO_SCAN')" class="font-bold text-blue-900 underline">[Scanner Perle de Lait dans Abaco]</button>
+                    </div>
+                `;
+                footer.innerHTML = `<span>1-6: Menu</span><span>Esc: Déco</span><span>Ent: Valider</span>`;
+            }
+
+            else if (state === 'ABACO_SCAN') {
+                const currentTab = abacoTabs[abacoTab];
+                title.innerText = `Abaco - ${currentTab}`;
+                let tabHtml = '';
+
+                if (currentTab === 'STOCK') {
+                    tabHtml = `
+                        <table class="w-full border-collapse border border-black mt-1 bg-white">
+                            <tr class="border border-black"><td class="p-0.5">UVC</td><td class="p-0.5 font-bold">11</td></tr>
+                            <tr class="border border-black"><td class="p-0.5">Jours de stock</td><td class="p-0.5">12</td></tr>
+                            <tr class="border border-black"><td class="p-0.5">Dern. récept.</td><td class="p-0.5">mercredi 12</td></tr>
+                            <tr class="border border-black"><td class="p-0.5">P 14/09</td><td class="p-0.5">54 (+4)</td></tr>
+                            <tr class="border border-black"><td class="p-0.5">P 21/09</td><td class="p-0.5">18</td></tr>
+                        </table>`;
+                } else if (currentTab === 'COMMANDE') {
+                    tabHtml = `
+                        <table class="w-full border-collapse border border-black mt-1 bg-white text-base">
+                            <tr class="border border-black"><td>En cours (Cartons/UVC)</td><td>0 / 0</td></tr>
+                            <tr class="border border-black"><td>Prochaine cmde</td><td>31/08</td></tr>
+                            <tr class="border border-black"><td>Ultra frais Chalons</td><td>lun. 09:00</td></tr>
+                            <tr class="border border-black"><td>Livraison</td><td>02/09</td></tr>
+                            <tr class="border border-black"><td>Ventes hebdo</td><td>5</td></tr>
+                        </table>`;
+                } else if (currentTab === 'GONDOLE') {
+                    tabHtml = `
+                        <div class="bg-white border border-black p-2 mt-2">
+                            <div>Rayon: <b>NATURES ET BRASSES</b></div>
+                            <div>Position: <b>69</b></div>
+                            <div>Dern. implantation: 09/06</div>
+                        </div>`;
+                } else if (currentTab === 'VENTES') {
+                    tabHtml = `
+                        <div class="bg-white border border-black p-1 mt-1 text-base">
+                            <div>Total Août 2026 : <b>21 UVC</b></div>
+                            <div class="border-t border-black mt-1 pt-1">
+                                7 derniers jours : Total = <b>3</b><br>
+                                [S:0] [D:0] [L:0] [M:1] [M:0] [J:1] [V:1]
+                            </div>
+                        </div>`;
+                } else if (currentTab === 'PRIX') {
+                    tabHtml = `
+                        <div class="bg-white border border-black p-2 mt-1">
+                            <div class="text-xs text-neutral-600">Simulation de prix</div>
+                            <div class="text-xl font-bold mt-1">PVC: 2,28 €</div>
+                            <div>Marge (M3n TTC): <b>22,20%</b></div>
+                            <div class="mt-2 text-xs text-red-800 border-t border-black pt-1">
+                                Concurrents: Vous devez sélectionner des concurrents dans Abaco PC.
+                            </div>
+                        </div>`;
+                }
+
+                content.innerHTML = `
+                    <div class="bg-[#000080] text-white px-1 flex justify-between">
+                        <span>Perle Lait 4x125g</span><span>2,28€</span>
+                    </div>
+                    <div class="text-xs bg-neutral-300 px-1 py-0.5 border-b border-black flex justify-between">
+                        <span>Onglet: <b>${currentTab}</b> (${abacoTab+1}/5)</span>
+                        <span>[Flèche Bas = Changer]</span>
+                    </div>
+                    ${tabHtml}
+                `;
+                footer.innerHTML = `<span>Bas: Catégorie suiv.</span><span>Esc: Menu Abaco</span>`;
+            }
+
+            else if (state === 'SYS') {
+                title.innerText = 'System Info';
+                content.innerHTML = `
+                    <div class="text-sm space-y-0.5">
+                        <div>SSID: LORDIMAX-DSRI (96%)</div>
+                        <div>MAC: 02:00:00:00:00:00</div>
+                        <div>OS: Android 8.1.0 (SDK 27)</div>
+                        <div>xWalk: 23.53.589.4</div>
+                        <div>EMDK: 8.2.4.2804 | MX: 10.2.0.25</div>
+                    </div>
+                `;
+            }
+        }
+
+        function legKey(key) {
+            if (key === 'ESC') {
+                if (legState === 'ELECTAG') { renderLegacy('CRASH'); return; }
+                if (legState === 'ABACO_SCAN') { renderLegacy('ABACO'); return; }
+                if (legState === 'GRAP_SCAN') { renderLegacy('GRAP_MENU'); return; }
+                renderLegacy('PORTAIL');
+            }
+            else if (key === 'DOWN' && legState === 'ABACO_SCAN') {
+                abacoTab = (abacoTab + 1) % abacoTabs.length;
+                renderLegacy('ABACO_SCAN');
+            }
+            else if (key === 'ENT' && legState === 'GRAP_INIT') {
+                renderLegacy('GRAP_MENU');
+            }
+            else if (['1','2','3','4','5'].includes(key) && legState === 'PORTAIL') {
+                const map = {'1':'INFOMIL', '2':'GRAP_INIT', '3':'ELECTAG', '4':'ABACO', '5':'SYS'};
+                renderLegacy(map[key]);
+            }
+        }
+
+
+        /* ==========================================================================
+           LOGIQUE SMART APP (Unifiée, Intelligente & Contextuelle)
+           ========================================================================== */
+        function setActiveNav(id) {
+            ['nav-home', 'nav-product', 'nav-eeg', 'nav-antigaspi'].forEach(navId => {
+                const el = document.getElementById(navId);
+                if (navId === id) {
+                    el.classList.remove('text-slate-400');
+                    el.classList.add('text-blue-600');
+                } else {
+                    el.classList.remove('text-blue-600');
+                    el.classList.add('text-slate-400');
+                }
+            });
+        }
+
+        function renderModern(view) {
+            const container = document.getElementById('mod-content');
+
+            if (view === 'home') {
+                setActiveNav('nav-home');
+                container.innerHTML = `
+                    <!-- Bannière IA / Priorités -->
+                    <div class="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-4 text-white shadow-md">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-[10px] uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full font-semibold">IA Pilotage Rayon</span>
+                                <h2 class="text-base font-bold mt-1.5">Bonjour Jules</h2>
+                                <p class="text-xs text-blue-100 mt-0.5">3 anomalies détectées sur votre secteur Ultra-Frais.</p>
+                            </div>
+                            <div class="bg-white/10 p-2 rounded-xl">
+                                <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tâches Intelligentes (Fusion Grap + Abaco + Electag) -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Actions Prioritaires</h3>
+                            <span class="text-[11px] text-blue-600 font-semibold">Tout voir (12)</span>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            <!-- Alerte Stock Non Adressé -->
+                            <div onclick="simulateGlobalScan()" class="bg-white p-3 rounded-xl border border-slate-200/80 shadow-sm hover:border-blue-400 transition cursor-pointer flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center font-bold">
+                                        <i class="fa-solid fa-boxes-packing"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs font-bold text-slate-800">Perle de Lait Marron 4x125g</div>
+                                        <div class="text-[11px] text-amber-600 font-medium">11 UVC en réserve sans adresse !</div>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
+                            </div>
+
+                            <!-- Alerte EEG Filtrée par rayon -->
+                            <div onclick="renderModern('eeg')" class="bg-white p-3 rounded-xl border border-slate-200/80 shadow-sm hover:border-blue-400 transition cursor-pointer flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-red-100 text-red-600 flex items-center justify-center font-bold">
+                                        <i class="fa-solid fa-tag"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs font-bold text-slate-800">3 Étiquettes (EEG) en échec prix</div>
+                                        <div class="text-[11px] text-slate-500">Filtré : Rayon Natures & Brassés (Position 69)</div>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
+                            </div>
+
+                            <!-- Alerte DLC du jour -->
+                            <div onclick="renderModern('antigaspi')" class="bg-white p-3 rounded-xl border border-slate-200/80 shadow-sm hover:border-blue-400 transition cursor-pointer flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold">
+                                        <i class="fa-solid fa-percent"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs font-bold text-slate-800">Contrôle DLC & Anti-Gaspi</div>
+                                        <div class="text-[11px] text-slate-500">5 références arrivent à échéance aujourd'hui</div>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Raccourcis Métier Rapides -->
+                    <div>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Outils Rapides</h3>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button onclick="renderModern('antigaspi')" class="bg-white p-3 rounded-xl border border-slate-200/80 text-left hover:bg-slate-50 transition">
+                                <i class="fa-solid fa-trash-can text-rose-500 mb-1"></i>
+                                <div class="text-xs font-bold text-slate-800">Casse / Rétro</div>
+                                <div class="text-[10px] text-slate-400">Détection auto zone</div>
+                            </button>
+                            <button onclick="simulateGlobalScan()" class="bg-white p-3 rounded-xl border border-slate-200/80 text-left hover:bg-slate-50 transition">
+                                <i class="fa-solid fa-Clipboard-check text-indigo-500 mb-1"></i>
+                                <div class="text-xs font-bold text-slate-800">Prélistage (71)</div>
+                                <div class="text-[10px] text-slate-400">Sync. temps réel</div>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            else if (view === 'product') {
+                setActiveNav('nav-product');
+                container.innerHTML = `
+                    <!-- En-tête Produit Unifié -->
+                    <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase bg-blue-50 text-blue-600 px-2 py-0.5 rounded">Yoplait France • STD</span>
+                                <h2 class="text-sm font-bold text-slate-900 mt-1">Perle de Lait Marron, 4x125g</h2>
+                                <p class="text-[11px] text-slate-400">Gondole : Natures et Brassés • <b>Pos. 69</b></p>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-base font-extrabold text-slate-900">2,28 €</div>
+                                <div class="text-[10px] text-emerald-600 font-semibold">Marge: 22,2%</div>
+                            </div>
+                        </div>
+
+                        <!-- Alerte IA Contextuelle -->
+                        <div class="mt-3 bg-amber-50 border border-amber-200/80 rounded-xl p-2.5 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-triangle-exclamation text-amber-500 text-xs"></i>
+                                <span class="text-[11px] font-medium text-amber-900"><b>11 UVC</b> non adressés en réserve !</span>
+                            </div>
+                            <button onclick="this.innerText='Adressé (R-12) ✓'; this.className='bg-emerald-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg';" 
+                                class="bg-amber-500 hover:bg-amber-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg transition">
+                                Adresser (1 clic)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- KPI Grid (Fusion des 4 onglets Abaco + Grap) -->
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200/80 text-center">
+                            <div class="text-[10px] text-slate-400 font-medium">Stock Total</div>
+                            <div class="text-sm font-extrabold text-slate-800 mt-0.5">11 <span class="text-[10px] font-normal">UVC</span></div>
+                            <div class="text-[10px] text-slate-500">12 jours</div>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200/80 text-center">
+                            <div class="text-[10px] text-slate-400 font-medium">Ventes (7j)</div>
+                            <div class="text-sm font-extrabold text-slate-800 mt-0.5">3 <span class="text-[10px] font-normal">UVC</span></div>
+                            <div class="text-[10px] text-blue-600 font-medium">Prév. 1/j</div>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200/80 text-center">
+                            <div class="text-[10px] text-slate-400 font-medium">Livraison</div>
+                            <div class="text-sm font-extrabold text-slate-800 mt-0.5">02/09</div>
+                            <div class="text-[10px] text-slate-500">Châlons 9h</div>
+                        </div>
+                    </div>
+
+                    <!-- Graphique Ventes & Commandes (Visuel au lieu de tableau brut) -->
+                    <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-sm space-y-2">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="font-bold text-slate-700">Activité & Commandes</span>
+                            <span class="text-[11px] text-slate-400">Août : 21 UVC</span>
+                        </div>
+                        <div class="flex items-end justify-between h-12 pt-2 px-2 border-b border-slate-100 text-[10px] text-slate-400">
+                            <div class="flex flex-col items-center gap-1"><div class="w-4 h-1 bg-slate-200 rounded"></div><span>S</span></div>
+                            <div class="flex flex-col items-center gap-1"><div class="w-4 h-1 bg-slate-200 rounded"></div><span>D</span></div>
+                            <div class="flex flex-col items-center gap-1"><div class="w-4 h-1 bg-slate-200 rounded"></div><span>L</span></div>
+                            <div class="flex flex-col items-center gap-1"><div class="w-4 h-6 bg-blue-500 rounded"></div><span class="text-blue-600 font-bold">M</span></div>
+                            <div class="flex flex-col items-center gap-1"><div class="w-4 h-1 bg-slate-200 rounded"></div><span>M</span></div>
+                            <div class="flex flex-col items-center gap-1"><div class="w-4 h-6 bg-blue-500 rounded"></div><span class="text-blue-600 font-bold">J</span></div>
+                            <div class="flex flex-col items-center gap-1"><div class="w-4 h-6 bg-blue-500 rounded"></div><span class="text-blue-600 font-bold">V</span></div>
+                        </div>
+                        <div class="flex justify-between text-[11px] pt-1 text-slate-600">
+                            <span>Dern. réception : <b>Mercredi 12</b></span>
+                            <span>Promo 14/09 : <b>54 UVC (+4)</b></span>
+                        </div>
+                    </div>
+
+                    <!-- Actions Directes Unifiées (Plus besoin de changer d'app) -->
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="renderModern('antigaspi')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 p-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-print"></i> Stick Anti-Gaspi
+                        </button>
+                        <button onclick="renderModern('eeg')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 p-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-link"></i> Associer EEG
+                        </button>
+                        <button onclick="alert('Rupture déclarée et étiquette marquée.')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 p-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition col-span-2">
+                            <i class="fa-solid fa-ban"></i> Déclarer Rupture / Saisir Casse (-1)
+                        </button>
+                    </div>
+                `;
+            }
+
+            else if (view === 'eeg') {
+                setActiveNav('nav-eeg');
+                container.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h2 class="text-sm font-bold text-slate-900">Étiquettes Électroniques (EEG)</h2>
+                            <p class="text-[11px] text-slate-500">Auto-filtré sur votre rayon (Frais) • 0 crash</p>
+                        </div>
+                        <button onclick="alert('Toutes les étiquettes à proximité ont été rafraîchies via NFC/Bluetooth.')" class="bg-blue-600 text-white text-xs px-3 py-1.5 rounded-lg font-semibold">
+                            Réparer proximité
+                        </button>
+                    </div>
+
+                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-2.5 text-[11px] text-blue-800 flex items-center justify-between">
+                        <span>Affichage : <b>Mon secteur (3)</b> au lieu de Tout l'hyper (2435)</span>
+                        <button class="underline font-bold">Changer</button>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="bg-white p-3 rounded-xl border border-slate-200 flex justify-between items-center">
+                            <div>
+                                <span class="text-[10px] bg-red-100 text-red-700 font-bold px-1.5 py-0.5 rounded">Échec Prix</span>
+                                <div class="text-xs font-bold mt-1">Perle de Lait Marron 4x125g</div>
+                                <div class="text-[11px] text-slate-400">EEG #884920 • Pos. 69</div>
+                            </div>
+                            <button onclick="this.innerText='Associée ✓'; this.className='bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-lg font-bold';" class="bg-slate-900 text-white text-xs px-3 py-1.5 rounded-lg font-medium">
+                                Re-synchroniser
+                            </button>
+                        </div>
+
+                        <div class="bg-white p-3 rounded-xl border border-slate-200 flex justify-between items-center">
+                            <div>
+                                <span class="text-[10px] bg-amber-100 text-amber-700 font-bold px-1.5 py-0.5 rounded">Batterie Faible</span>
+                                <div class="text-xs font-bold mt-1">Yoplait Panier de Yoplait 8x125g</div>
+                                <div class="text-[11px] text-slate-400">EEG #884955 • Pos. 72</div>
+                            </div>
+                            <button onclick="this.innerText='Remplacée ✓'; this.className='bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-lg font-bold';" class="bg-slate-200 text-slate-700 text-xs px-3 py-1.5 rounded-lg font-medium">
+                                Scanner nouvelle
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            else if (view === 'antigaspi') {
+                setActiveNav('nav-antigaspi');
+                container.innerHTML = `
+                    <div>
+                        <h2 class="text-sm font-bold text-slate-900">Anti-Gaspi & Casse Rapide</h2>
+                        <p class="text-[11px] text-slate-500">Impression directe sans pré-saisie complexe</p>
+                    </div>
+
+                    <!-- Carte Produit Actif -->
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                        <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                            <div>
+                                <div class="text-xs font-bold">Perle de Lait Marron 4x125g</div>
+                                <div class="text-[11px] text-slate-400">Prix initial : 2,28 €</div>
+                            </div>
+                            <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2 py-1 rounded-lg">Imprimante : ZQ510 Connectée</span>
+                        </div>
+
+                        <!-- Choix du taux de remise -->
+                        <div>
+                            <label class="text-[11px] font-bold text-slate-500 uppercase">1. Taux de remise</label>
+                            <div class="grid grid-cols-2 gap-2 mt-1">
+                                <button class="border-2 border-emerald-600 bg-emerald-50 text-emerald-800 font-bold py-2 rounded-xl text-xs">
+                                    -30% (1,60 €)
+                                </button>
+                                <button class="border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold py-2 rounded-xl text-xs">
+                                    -50% (1,14 €)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Choix Quantité en 1 tap -->
+                        <div>
+                            <label class="text-[11px] font-bold text-slate-500 uppercase">2. Quantité d'étiquettes</label>
+                            <div class="grid grid-cols-4 gap-2 mt-1">
+                                <button class="bg-slate-900 text-white font-bold py-2 rounded-xl text-xs">1</button>
+                                <button class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2 rounded-xl text-xs">2</button>
+                                <button class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2 rounded-xl text-xs">4</button>
+                                <button class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2 rounded-xl text-xs">6</button>
+                            </div>
+                        </div>
+
+                        <button onclick="this.innerHTML='<i class=\'fa-solid fa-check\'></i> Étiquette imprimée !'; this.className='w-full bg-emerald-700 text-white font-bold py-3 rounded-xl text-xs shadow transition';" 
+                            class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl text-xs shadow flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-print"></i> Imprimer immédiatement
+                        </button>
+                    </div>
+
+                    <!-- Mode Casse Simplifié (Plus besoin de choisir "Je suis en réserve / surface de vente") -->
+                    <div class="bg-rose-50 border border-rose-200 p-3.5 rounded-2xl flex justify-between items-center">
+                        <div>
+                            <div class="text-xs font-bold text-rose-900">Produit impropre (Casse) ?</div>
+                            <div class="text-[10px] text-rose-700">Localisation Wi-Fi auto : <b>Surface de vente</b></div>
+                        </div>
+                        <button onclick="this.innerText='Déclaré (-1) ✓';" class="bg-rose-600 text-white text-xs font-bold px-3 py-2 rounded-xl">
+                            Passer en Casse
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        /* Simulation simultanée sur les deux terminaux */
+        function simulateGlobalScan() {
+            // Sur le PDA Legacy : on montre qu'il faut être dans un sous-menu, on ouvre Abaco Scan (mais il faudra scroller les 5 onglets)
+            abacoTab = 0;
+            renderLegacy('ABACO_SCAN');
+            // Sur l'App Moderne : ouverture directe de la Fiche 360° qui fusionne tout
+            renderModern('product');
+        }
+
+        function resetAll() {
+            renderLegacy('PORTAIL');
+            renderModern('home');
+        }
+
+        // Initialisation au chargement
+        window.onload = () => {
+            resetAll();
+        };
+    </script>
+</body>
+</html>
